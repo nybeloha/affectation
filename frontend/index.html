@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Affectation Optimale</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>⚡ Calcul d'Affectation Optimale</h1>
+      <p>Algorithme Hongrois — Minimisation & Maximisation</p>
+    </div>
+    
+  </header>
+  
+  <main>
+    <!-- Panneau gauche : saisie -->
+    <section class="panel" id="panel-saisie">
+
+      <div class="controls">
+        <label for="taille">Taille de la matrice :</label>
+        <input type="number" id="taille" min="2" max="10" value="3" />
+        <button id="btn-generer">Générer la grille</button>
+        <button id="btn-aleatoire" class="secondary">Aléatoire</button>
+      </div>
+
+      <div id="grille-container"></div>
+
+      <div class="mode-selector">
+        <label>Mode d'optimisation :</label>
+        <div class="toggle-group">
+          <button class="toggle active" id="btn-min" onclick="setMode('min')">Minimiser</button>
+          <button class="toggle" id="btn-max" onclick="setMode('max')">Maximiser</button>
+        </div>
+      </div>
+
+      <button id="btn-resoudre" class="primary">Résoudre</button>
+      <button id="btn-pedagogique" class="pedagogique" onclick="modePedagogique()">
+        🎓 Mode Pédagogique
+      </button>
+    </section>
+
+    <!-- Panneau droit : résultat -->
+    <section class="panel" id="panel-resultat">
+      <h2>Résultat</h2>
+      <div id="resultat-container">
+        <p class="placeholder">Saisissez une matrice et cliquez sur Résoudre.</p>
+      </div>
+      <h2>Graphe bipartite</h2>
+      <svg id="graphe" width="100%" height="300"></svg>
+    </section>
+    <!-- Mode pédagogique -->
+    <section class="panel panel-full" id="panel-pedagogique" style="display:none">
+      <div class="panel-header">
+        <h2>Mode Pédagogique — Étapes de l'Algorithme Hongrois</h2>
+        <button class="secondary" onclick="fermerPedagogique()">Fermer ✕</button>
+      </div>
+      <div id="etapes-container"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
